@@ -2,6 +2,7 @@
   "id": "01",
   "type": "company",
   "brand": "TapGrid",
+  "logo": "./tapgrid-logo-white.png",
   "photo": "",
   "name": "TapGrid Smart Solutions",
   "profession": "NFC Review Stands • Digital Cards • Smart Tags",
@@ -11,6 +12,5 @@
   "location": "Karnataka, India",
   "whatsapp": "919620900425",
   "instagram": "https://www.instagram.com/",
-  "googleReview": "",
-  "website": "https://github.io"
+  "googleReview": ""
 }
