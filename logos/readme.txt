@@ -1,1 +1,0 @@
-Store logos folder
