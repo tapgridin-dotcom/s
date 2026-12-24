@@ -26,20 +26,12 @@
       box-shadow: 0 20px 50px rgba(0,0,0,0.16);
       border: 1px solid rgba(0,0,0,0.06);
     }
-    /* Dark Charcoal Top Header matching QR Stand */
     .top-header {
       background: #1b1e23;
       color: #ffffff;
       padding: 22px 22px 62px 22px;
       position: relative;
       overflow: hidden;
-    }
-    .top-header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 60%);
-      pointer-events: none;
     }
     .header-row {
       display: flex;
@@ -52,16 +44,6 @@
       display: flex;
       align-items: center;
       gap: 9px;
-    }
-    .grid-icon {
-      display: grid;
-      grid-template-columns: repeat(2, 10px);
-      grid-template-rows: repeat(2, 10px);
-      gap: 2.5px;
-    }
-    .grid-icon span {
-      background: #ffffff;
-      border-radius: 2px;
     }
     .brand-title {
       font-size: 20px;
@@ -77,8 +59,6 @@
       padding: 5px 11px;
       border-radius: 999px;
     }
-
-    /* Overlapping Circular Profile Photo or Company Logo */
     .avatar-wrap {
       width: 96px;
       height: 96px;
@@ -109,17 +89,6 @@
       align-items: center;
       justify-content: center;
     }
-    .avatar-fallback .grid-lg {
-      display: grid;
-      grid-template-columns: repeat(2, 16px);
-      grid-template-rows: repeat(2, 16px);
-      gap: 4px;
-    }
-    .avatar-fallback .grid-lg span {
-      background: #ffffff;
-      border-radius: 3.5px;
-    }
-
     .body-content {
       padding: 0 22px 22px 22px;
       text-align: center;
@@ -129,13 +98,12 @@
       font-weight: 800;
       color: #1b1e23;
       margin-bottom: 6px;
-      letter-spacing: -0.2px;
     }
     .profession-badge {
       display: inline-block;
       background: #e0f2fe;
       color: #0369a1;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       padding: 5px 13px;
       border-radius: 999px;
@@ -149,8 +117,6 @@
       margin-bottom: 16px;
       display: none;
     }
-
-    /* White Contact Details Box */
     .info-box {
       background: #ffffff;
       border-radius: 16px;
@@ -175,8 +141,6 @@
       text-decoration: none;
       font-weight: 600;
     }
-
-    /* Colorful Pill Buttons matching QR Stand */
     .actions {
       display: flex;
       flex-direction: column;
@@ -194,10 +158,8 @@
       border-radius: 999px;
       cursor: pointer;
       border: none;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      width: 100%;
     }
-    .pill-btn:active { transform: scale(0.98); }
-
     .btn-save-vcf {
       background: #1b1e23;
       color: #ffffff;
@@ -209,7 +171,6 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.06);
       border: 1px solid rgba(0,0,0,0.04);
     }
-
     .export-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -230,52 +191,28 @@
       justify-content: center;
       gap: 6px;
     }
-
-    /* Footer matching QR Stand */
     .footer {
       border-top: 1px solid #e5e7eb;
       padding: 13px 22px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       background: #f4f5f7;
-    }
-    .footer-dots {
-      display: grid;
-      grid-template-columns: repeat(2, 5px);
-      grid-template-rows: repeat(2, 5px);
-      gap: 2px;
-    }
-    .footer-dots span {
-      background: #1b1e23;
-      border-radius: 1px;
     }
     .footer-text {
       font-size: 11px;
       font-weight: 700;
       color: #6b7280;
-      letter-spacing: 0.4px;
     }
     .footer-text strong {
       color: #1b1e23;
       font-weight: 800;
     }
-
     @media print {
-      body {
-        background: #ffffff !important;
-        padding: 0;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .card-shell {
-        box-shadow: none;
-        border: 1px solid #d1d5db;
-      }
-      .actions {
-        display: none !important;
-      }
+      body { background: #ffffff !important; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .card-shell { box-shadow: none; border: 1px solid #d1d5db; }
+      .actions { display: none !important; }
     }
   </style>
 </head>
@@ -284,18 +221,32 @@
     <div class="top-header">
       <div class="header-row">
         <div class="brand">
-          <div class="grid-icon"><span></span><span></span><span></span><span></span></div>
+          <!-- TapGrid Logo Icon with Signal Waves -->
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="10" width="11" height="11" rx="2.5" fill="#9CA3AF"/>
+            <rect x="2" y="23" width="11" height="11" rx="2.5" fill="#FFFFFF" transform="translate(0,-4)"/>
+            <rect x="15" y="19" width="11" height="11" rx="2.5" fill="#FFFFFF"/>
+            <path d="M15 10h6a5 5 0 0 1 5 5v2H15v-7z" fill="#FFFFFF"/>
+            <path d="M17 7a8 8 0 0 1 8 8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17 3a12 12 0 0 1 12 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
           <div class="brand-title" id="brand">TapGrid</div>
         </div>
         <div class="nfc-pill">NFC Digital Card</div>
       </div>
     </div>
 
-    <!-- Profile Photo or Company Logo -->
     <div class="avatar-wrap">
       <img id="avatar-img" class="avatar-img" alt="Profile Photo" crossorigin="anonymous" />
       <div id="avatar-fallback" class="avatar-fallback">
-        <div class="grid-lg"><span></span><span></span><span></span><span></span></div>
+        <svg width="44" height="44" viewBox="0 0 32 32" fill="none">
+          <rect x="2" y="10" width="11" height="11" rx="2.5" fill="#9CA3AF"/>
+          <rect x="2" y="19" width="11" height="11" rx="2.5" fill="#FFFFFF"/>
+          <rect x="15" y="19" width="11" height="11" rx="2.5" fill="#FFFFFF"/>
+          <path d="M15 10h6a5 5 0 0 1 5 5v2H15v-7z" fill="#FFFFFF"/>
+          <path d="M17 7a8 8 0 0 1 8 8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M17 3a12 12 0 0 1 12 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        </svg>
       </div>
     </div>
 
@@ -306,23 +257,73 @@
 
       <div class="info-box">
         <div class="info-row" id="phone-row">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span style="color:#2563EB;font-weight:bold;">&#9742;</span>
           <span>Phone: <a id="phone-link" href="tel:+919620900425">+91 96209 00425</a></span>
         </div>
         <div class="info-row" id="email-row">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span style="color:#EA4335;font-weight:bold;">&#9993;</span>
           <span>Email: <a id="email-link" href="mailto:tapgrid.in@gmail.com">tapgrid.in@gmail.com</a></span>
         </div>
         <div class="info-row" id="loc-row">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span style="color:#10B981;font-weight:bold;">&#9679;</span>
           <span id="loc-text">Karnataka, India</span>
         </div>
       </div>
 
       <div class="actions">
         <button class="pill-btn btn-save-vcf" onclick="saveContact()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
-          Save Contact (.vcf)
+          <span style="color:#10B981;">&#10010;</span> Save Contact (.vcf)
         </button>
 
         <a class="pill-btn btn-white-pill" id="call-btn" href="tel:+919620900425">
+          <span style="color:#2563EB;">&#9742;</span> Call Now
+        </a>
+
+        <a class="pill-btn btn-white-pill" id="wa-btn" href="https://wa.me" target="_blank">
+          <span style="color:#25D366;">&#9990;</span> WhatsApp
+        </a>
+
+        <a class="pill-btn btn-white-pill" id="email-btn" href="mailto:tapgrid.in@gmail.com">
+          <span style="color:#EA4335;">&#9993;</span> Send Email
+        </a>
+
+        <a class="pill-btn btn-white-pill" id="ig-btn" href="https://instagram.com" target="_blank">
+          <span style="color:#E1306C;">&#9673;</span> Follow on Instagram
+        </a>
+
+        <a class="pill-btn btn-white-pill" id="rev-btn" href="#" target="_blank" style="display:none;">
+          <span style="color:#F59E0B;">&#9733;</span> Review Us on Google
+        </a>
+
+        <div class="export-row">
+          <button class="btn-export" onclick="saveAsImage()">Save as Image</button>
+          <button class="btn-export" onclick="window.print()">Save as PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-text">POWERED BY <strong>TapGrid</strong></div>
+    </div>
+  </div>
+
+  <script>
+    let cardData = {
+      type: "company",
+      brand: "TapGrid",
+      photo: "",
+      name: "TapGrid Smart Solutions",
+      profession: "NFC Review Stands • Digital Cards • Smart Tags",
+      company: "TapGrid Smart Solutions",
+      phone: "+91 96209 00425",
+      email: "tapgrid.in@gmail.com",
+      location: "Karnataka, India",
+      whatsapp: "919620900425",
+      instagram: "https://instagram.com",
+      googleReview: ""
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id") || "01";
+
+    function applyCardData() {
