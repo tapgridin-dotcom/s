@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TapGrid Digital Card</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,26 +29,51 @@
     .top-header {
       background: #1b1e23;
       color: #ffffff;
-      padding: 22px 22px 62px 22px;
+      padding: 22px 22px 68px 22px;
       position: relative;
       overflow: hidden;
+      min-height: 148px;
+    }
+    /* Client / Company Logo Banner Background inside Header */
+    .header-bg-logo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.28;
+      z-index: 1;
+      display: none;
+    }
+    .header-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(27,30,35,0.65) 0%, rgba(27,30,35,0.92) 100%);
+      z-index: 2;
+      pointer-events: none;
     }
     .header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: relative;
-      z-index: 2;
+      z-index: 3;
     }
-    .brand {
-      display: flex;
+    .header-company-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 9px;
-    }
-    .brand-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+      gap: 7px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      max-width: 65%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .nfc-pill {
       font-size: 11px;
@@ -60,13 +85,13 @@
       border-radius: 999px;
     }
     .avatar-wrap {
-      width: 96px;
-      height: 96px;
-      margin: -48px auto 12px auto;
+      width: 102px;
+      height: 102px;
+      margin: -51px auto 12px auto;
       border-radius: 50%;
       background: #ffffff;
       padding: 4px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.14);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
       position: relative;
       z-index: 5;
       display: flex;
@@ -80,12 +105,31 @@
       object-fit: cover;
       display: none;
     }
-    .avatar-fallback {
+    .avatar-logo-mode {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       background: #1b1e23;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .avatar-logo-mode img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .avatar-initials {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1b1e23;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 800;
+      display: none;
       align-items: center;
       justify-content: center;
     }
@@ -112,7 +156,7 @@
     .clinic-sub {
       font-size: 12.5px;
       color: #6b7280;
-      font-weight: 500;
+      font-weight: 600;
       margin-top: -10px;
       margin-bottom: 16px;
       display: none;
@@ -200,6 +244,11 @@
       gap: 7px;
       background: #f4f5f7;
     }
+    .footer-logo-img {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
     .footer-text {
       font-size: 11px;
       font-weight: 700;
@@ -219,35 +268,25 @@
 <body>
   <div class="card-shell">
     <div class="top-header">
+      <!-- Client / Company Logo Background Banner -->
+      <img id="header-bg-logo" class="header-bg-logo" alt="Client Logo Background" crossorigin="anonymous" />
+      <div class="header-gradient-overlay"></div>
+
       <div class="header-row">
-        <div class="brand">
-          <!-- TapGrid Logo Icon with Signal Waves -->
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-            <rect x="2" y="10" width="11" height="11" rx="2.5" fill="#9CA3AF"/>
-            <rect x="2" y="23" width="11" height="11" rx="2.5" fill="#FFFFFF" transform="translate(0,-4)"/>
-            <rect x="15" y="19" width="11" height="11" rx="2.5" fill="#FFFFFF"/>
-            <path d="M15 10h6a5 5 0 0 1 5 5v2H15v-7z" fill="#FFFFFF"/>
-            <path d="M17 7a8 8 0 0 1 8 8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-            <path d="M17 3a12 12 0 0 1 12 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <div class="brand-title" id="brand">TapGrid</div>
-        </div>
+        <div class="header-company-badge" id="header-org">TapGrid Smart Solutions</div>
         <div class="nfc-pill">NFC Digital Card</div>
       </div>
     </div>
 
     <div class="avatar-wrap">
-      <img id="avatar-img" class="avatar-img" alt="Profile Photo" crossorigin="anonymous" />
-      <div id="avatar-fallback" class="avatar-fallback">
-        <svg width="44" height="44" viewBox="0 0 32 32" fill="none">
-          <rect x="2" y="10" width="11" height="11" rx="2.5" fill="#9CA3AF"/>
-          <rect x="2" y="19" width="11" height="11" rx="2.5" fill="#FFFFFF"/>
-          <rect x="15" y="19" width="11" height="11" rx="2.5" fill="#FFFFFF"/>
-          <path d="M15 10h6a5 5 0 0 1 5 5v2H15v-7z" fill="#FFFFFF"/>
-          <path d="M17 7a8 8 0 0 1 8 8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-          <path d="M17 3a12 12 0 0 1 12 12" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-        </svg>
+      <!-- Circular Client Photo (for profile) or Company Logo (for company) -->
+      <img id="avatar-img" class="avatar-img" alt="Client Photo" crossorigin="anonymous" />
+      <!-- Default TapGrid Logo fallback when no photo/logo is provided -->
+      <div id="avatar-logo-box" class="avatar-logo-mode">
+        <img src="./tapgrid-logo-white.png" alt="TapGrid Logo" />
       </div>
+      <!-- Initials fallback for individual profiles without a photo -->
+      <div id="avatar-initials" class="avatar-initials"></div>
     </div>
 
     <div class="body-content">
@@ -257,52 +296,66 @@
 
       <div class="info-box">
         <div class="info-row" id="phone-row">
-          <span style="color:#2563EB;font-weight:bold;">&#9742;</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>Phone: <a id="phone-link" href="tel:+919620900425">+91 96209 00425</a></span>
         </div>
         <div class="info-row" id="email-row">
-          <span style="color:#EA4335;font-weight:bold;">&#9993;</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           <span>Email: <a id="email-link" href="mailto:tapgrid.in@gmail.com">tapgrid.in@gmail.com</a></span>
         </div>
         <div class="info-row" id="loc-row">
-          <span style="color:#10B981;font-weight:bold;">&#9679;</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           <span id="loc-text">Karnataka, India</span>
         </div>
       </div>
 
       <div class="actions">
         <button class="pill-btn btn-save-vcf" onclick="saveContact()">
-          <span style="color:#10B981;">&#10010;</span> Save Contact (.vcf)
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Save Contact (.vcf)
         </button>
 
         <a class="pill-btn btn-white-pill" id="call-btn" href="tel:+919620900425">
-          <span style="color:#2563EB;">&#9742;</span> Call Now
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call Now
         </a>
 
-        <a class="pill-btn btn-white-pill" id="wa-btn" href="https://wa.me" target="_blank">
-          <span style="color:#25D366;">&#9990;</span> WhatsApp
+        <a class="pill-btn btn-white-pill" id="wa-btn" href="https://wa.me/919620900425" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          WhatsApp
         </a>
 
         <a class="pill-btn btn-white-pill" id="email-btn" href="mailto:tapgrid.in@gmail.com">
-          <span style="color:#EA4335;">&#9993;</span> Send Email
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Send Email
         </a>
 
-        <a class="pill-btn btn-white-pill" id="ig-btn" href="https://instagram.com" target="_blank">
-          <span style="color:#E1306C;">&#9673;</span> Follow on Instagram
+        <a class="pill-btn btn-white-pill" id="ig-btn" href="https://www.instagram.com/" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#E1306C"/></svg>
+          Follow on Instagram
         </a>
 
         <a class="pill-btn btn-white-pill" id="rev-btn" href="#" target="_blank" style="display:none;">
-          <span style="color:#F59E0B;">&#9733;</span> Review Us on Google
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Review Us on Google
         </a>
 
         <div class="export-row">
-          <button class="btn-export" onclick="saveAsImage()">Save as Image</button>
-          <button class="btn-export" onclick="window.print()">Save as PDF</button>
+          <button class="btn-export" onclick="saveAsImage()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Save as Image
+          </button>
+          <button class="btn-export" onclick="window.print()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Save as PDF
+          </button>
         </div>
       </div>
     </div>
 
+    <!-- Bottom Footer: Always Powered by TapGrid with Official Icon -->
     <div class="footer">
+      <img class="footer-logo-img" src="./tapgrid-logo-dark.png" alt="TapGrid" />
       <div class="footer-text">POWERED BY <strong>TapGrid</strong></div>
     </div>
   </div>
@@ -311,6 +364,7 @@
     let cardData = {
       type: "company",
       brand: "TapGrid",
+      logo: "./tapgrid-logo-white.png",
       photo: "",
       name: "TapGrid Smart Solutions",
       profession: "NFC Review Stands • Digital Cards • Smart Tags",
@@ -319,11 +373,217 @@
       email: "tapgrid.in@gmail.com",
       location: "Karnataka, India",
       whatsapp: "919620900425",
-      instagram: "https://instagram.com",
+      instagram: "https://www.instagram.com/",
       googleReview: ""
     };
 
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id") || "01";
 
+    function getInitials(fullName) {
+      const cleaned = (fullName || "TG").replace(/^Dr\.?\s+/i, "").trim();
+      const parts = cleaned.split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return cleaned.slice(0, 2).toUpperCase();
+    }
+
     function applyCardData() {
+      const displayName = cardData.name || cardData.company;
+      document.title = displayName + " — Powered by TapGrid";
+      document.getElementById("header-org").textContent = cardData.company || displayName;
+      document.getElementById("display-name").textContent = displayName;
+      document.getElementById("profession").textContent = cardData.profession || cardData.tagline || "";
+      document.getElementById("loc-text").textContent = cardData.location;
+
+      if (cardData.type === "person" && cardData.company && cardData.company !== cardData.name) {
+        const sub = document.getElementById("company-sub");
+        sub.textContent = cardData.company;
+        sub.style.display = "block";
+      } else {
+        document.getElementById("company-sub").style.display = "none";
+      }
+
+      // 1. Header Background Logo (Client / Company Logo)
+      const bgLogo = document.getElementById("header-bg-logo");
+      const logoSrc = cardData.logo || (cardData.type === "company" ? cardData.photo : "");
+      if (logoSrc) {
+        bgLogo.src = logoSrc;
+        bgLogo.onload = function() { bgLogo.style.display = "block"; };
+        bgLogo.onerror = function() { bgLogo.style.display = "none"; };
+      } else {
+        bgLogo.style.display = "none";
+      }
+
+      // 2. Circular Avatar (Client Photo for profile, or Company Logo for company)
+      const img = document.getElementById("avatar-img");
+      const logoBox = document.getElementById("avatar-logo-box");
+      const initialsBox = document.getElementById("avatar-initials");
+      const circleSrc = cardData.photo || (cardData.type === "company" ? cardData.logo : "");
+
+      if (circleSrc) {
+        img.src = circleSrc;
+        img.onload = function() {
+          img.style.display = "block";
+          logoBox.style.display = "none";
+          initialsBox.style.display = "none";
+        };
+        img.onerror = function() {
+          img.style.display = "none";
+          if (cardData.type === "person") {
+            logoBox.style.display = "none";
+            initialsBox.textContent = getInitials(displayName);
+            initialsBox.style.display = "flex";
+          } else {
+            logoBox.style.display = "flex";
+            initialsBox.style.display = "none";
+          }
+        };
+      } else if (cardData.type === "person") {
+        img.style.display = "none";
+        logoBox.style.display = "none";
+        initialsBox.textContent = getInitials(displayName);
+        initialsBox.style.display = "flex";
+      } else {
+        img.style.display = "none";
+        logoBox.style.display = "flex";
+        initialsBox.style.display = "none";
+      }
+
+      if (cardData.phone) {
+        const cleanTel = cardData.phone.replace(/\s+/g, "");
+        document.getElementById("phone-link").textContent = cardData.phone;
+        document.getElementById("phone-link").href = "tel:" + cleanTel;
+        document.getElementById("call-btn").href = "tel:" + cleanTel;
+        document.getElementById("phone-row").style.display = "flex";
+        document.getElementById("call-btn").style.display = "flex";
+      } else {
+        document.getElementById("phone-row").style.display = "none";
+        document.getElementById("call-btn").style.display = "none";
+      }
+
+      if (cardData.email) {
+        document.getElementById("email-link").textContent = cardData.email;
+        document.getElementById("email-link").href = "mailto:" + cardData.email;
+        document.getElementById("email-btn").href = "mailto:" + cardData.email;
+        document.getElementById("email-row").style.display = "flex";
+        document.getElementById("email-btn").style.display = "flex";
+      } else {
+        document.getElementById("email-row").style.display = "none";
+        document.getElementById("email-btn").style.display = "none";
+      }
+
+      if (cardData.whatsapp) {
+        const waDigits = cardData.whatsapp.replace(/\D/g, "");
+        const waBtn = document.getElementById("wa-btn");
+        waBtn.href = "https://wa.me/" + waDigits;
+        waBtn.style.display = "flex";
+      } else {
+        document.getElementById("wa-btn").style.display = "none";
+      }
+
+      if (cardData.instagram) {
+        const ig = document.getElementById("ig-btn");
+        ig.href = cardData.instagram;
+        ig.style.display = "flex";
+      } else {
+        document.getElementById("ig-btn").style.display = "none";
+      }
+
+      if (cardData.googleReview) {
+        const rev = document.getElementById("rev-btn");
+        rev.href = cardData.googleReview;
+        rev.style.display = "flex";
+      } else {
+        document.getElementById("rev-btn").style.display = "none";
+      }
+    }
+
+    function saveContact() {
+      const cleanTel = (cardData.phone || "").replace(/\s+/g, "");
+      const displayName = cardData.name || cardData.company;
+      const vcardLines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:" + displayName,
+        cardData.company ? "ORG:" + cardData.company : "",
+        cardData.profession ? "TITLE:" + cardData.profession : "",
+        cleanTel ? "TEL;TYPE=CELL,VOICE:" + cleanTel : "",
+        cardData.email ? "EMAIL;TYPE=INTERNET:" + cardData.email : "",
+        cardData.location ? "ADR;TYPE=WORK:;;" + cardData.location + ";;;;" : "",
+        "URL:" + window.location.href,
+        "END:VCARD"
+      ].filter(Boolean).join("\r\n");
+
+      const blob = new Blob([vcardLines], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = displayName.replace(/\s+/g, "_") + ".vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function saveAsImage() {
+      const canvas = document.createElement("canvas");
+      const scale = 3;
+      const w = 420;
+      const h = 300;
+      canvas.width = w * scale;
+      canvas.height = h * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = "#f4f5f7";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = "#1b1e23";
+      ctx.fillRect(0, 0, w, 86);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 18px Inter, sans-serif";
+      ctx.fillText(cardData.company || cardData.brand, 24, 50);
+
+      ctx.fillStyle = "#1b1e23";
+      ctx.font = "800 18px Inter, sans-serif";
+      ctx.fillText(cardData.name || cardData.company, 24, 122);
+
+      ctx.fillStyle = "#0369a1";
+      ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText(cardData.profession || "", 24, 144);
+
+      ctx.fillStyle = "#374151";
+      ctx.font = "500 13px Inter, sans-serif";
+      let yPos = 178;
+      if (cardData.phone) { ctx.fillText("Phone: " + cardData.phone, 24, yPos); yPos += 21; }
+      if (cardData.email) { ctx.fillText("Email: " + cardData.email, 24, yPos); yPos += 21; }
+      if (cardData.location) { ctx.fillText(cardData.location, 24, yPos); }
+
+      ctx.fillStyle = "#6b7280";
+      ctx.font = "700 10.5px Inter, sans-serif";
+      ctx.fillText("POWERED BY TapGrid", 24, h - 18);
+
+      const link = document.createElement("a");
+      link.download = (cardData.name || cardData.company).replace(/\s+/g, "_") + "_Card.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    fetch("./" + id + ".json?t=" + Date.now())
+      .then(function(res) {
+        if (!res.ok) throw new Error("JSON not found");
+        return res.json();
+      })
+      .then(function(data) {
+        cardData = Object.assign({}, cardData, data);
+        applyCardData();
+        saveContact();
+      })
+      .catch(function() {
+        applyCardData();
+        saveContact();
+      });
+  </script>
+</body>
+</html>
