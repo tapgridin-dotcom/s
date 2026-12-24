@@ -34,21 +34,21 @@
       overflow: hidden;
       min-height: 148px;
     }
-    /* Clear, crisp Client / Company Logo Banner Background */
+    /* Client / Company Logo Banner Background inside Header */
     .header-bg-logo {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.78;
+      opacity: 0.28;
       z-index: 1;
       display: none;
     }
     .header-gradient-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(27,30,35,0.40) 0%, rgba(27,30,35,0.65) 100%);
+      background: linear-gradient(180deg, rgba(27,30,35,0.65) 0%, rgba(27,30,35,0.92) 100%);
       z-index: 2;
       pointer-events: none;
     }
@@ -63,9 +63,8 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(17,24,39,0.75);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
@@ -79,21 +78,20 @@
     .nfc-pill {
       font-size: 11px;
       font-weight: 600;
-      color: #f3f4f6;
-      background: rgba(17,24,39,0.75);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255,255,255,0.22);
+      color: #d1d5db;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
       padding: 5px 11px;
       border-radius: 999px;
     }
     .avatar-wrap {
-      width: 104px;
-      height: 104px;
-      margin: -52px auto 12px auto;
+      width: 102px;
+      height: 102px;
+      margin: -51px auto 12px auto;
       border-radius: 50%;
       background: #ffffff;
-      padding: 5px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      padding: 4px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
       position: relative;
       z-index: 5;
       display: flex;
@@ -107,16 +105,11 @@
       object-fit: cover;
       display: none;
     }
-    .avatar-img.company-logo-fit {
-      object-fit: contain;
-      padding: 8px;
-      background: #ffffff;
-    }
     .avatar-logo-mode {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #ffffff;
+      background: #1b1e23;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -255,7 +248,6 @@
       width: 16px;
       height: 16px;
       object-fit: contain;
-      display: block;
     }
     .footer-text {
       font-size: 11px;
@@ -276,6 +268,7 @@
 <body>
   <div class="card-shell">
     <div class="top-header">
+      <!-- Client / Company Logo Background Banner -->
       <img id="header-bg-logo" class="header-bg-logo" alt="Client Logo Background" crossorigin="anonymous" />
       <div class="header-gradient-overlay"></div>
 
@@ -286,10 +279,13 @@
     </div>
 
     <div class="avatar-wrap">
+      <!-- Circular Client Photo (for profile) or Company Logo (for company) -->
       <img id="avatar-img" class="avatar-img" alt="Client Photo" crossorigin="anonymous" />
+      <!-- Default TapGrid Logo fallback when no photo/logo is provided -->
       <div id="avatar-logo-box" class="avatar-logo-mode">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE6ElEQVR4nO2b24tcNRzHPzPbtdZatVrR2mjUTXfF4gURFNEXW7WIuKJ/gEVo0RZEwXp7UhAU8cEWVLAVpS9i8f60sBYEfbCggq21VCI1GDq29qJbi+hexocknTNnZ7sz3ZzLdPcLh2Rycn6/X77zy+X8klNZdkVfnTj4GegH/gH+A84CJjqU0dOibBRYBBwAtgNPADuAladraBLVGEIyxBiu8TXgTmv0kwDW6FWxFMyLJSiBKu6frAKVDp9N1p8AzgV+AFZao4/EMa8ZWRDQKVqRNAYsBPYAd1ijjwupLgKeBhBS3R9LedEEVGjuhhP+Wgj8AtzlG98P/ERjjPgslgFZdYHQsFaDYD2VD78riXQCeNAaXRNSLQH2ZWAnkN0g2GnfB9foceBs4FFr9C5fvmvqR2aOIrpAcqqrJ9I6cA4wZI3eAiCk+gRYmqUxRU+DdZy31HHE/A2sBRBSrQEeyNqAoglI9vte4C1rtPVl7+ZhQNEEgOv3vcBR4CUAIdUbeSkvmoAKjRljmzV6REi1CFiflwFZDYLJhsHkqS9ZL8z97/iyVzKyqSWK8IBK4hoHFgC7rdE/+vt9wAngGDDirz+BP4CwHN4Ry5iiVoI9NHvC+yFjjV59qgeFVHVr9CohVZS32CxXgsnFUHphlF4hRvtHO0VeHpBe74PzgF7gkDX625zsmIQixoBqSu+eAmw4iSxngXbv1TKyoS3EJKDfpz20Dm1NpfvwqSoJqQaBK329X33ZGREPCJ7w1zT1Pk3kjU9LGQ8IQdEaLpDZS2OqS3tEePW9hM66wKUztHESohFgjR7wc/Rl7T4jpDrfGj2dB2wDBoDfcF3gKSJGhQsNibXReIC9wL+ABXb7ss2cCQS0iZcT+bCGiDYGFP02WDi6wQNeBZYD+3GzwCZgkEheUIm1NWaNrvhB8HQCom0j6Ij1MjTru8CsJ6B0Y4CQahi4DbeYCguoEDyp+jqxdrTLRwBuRRlt93c6lLELPJunstIRYI0+DmzNS1/pCACwRq/NS1cpCfDIhYTSEmCN3goMZ62ntAQAWKPvxu0HZIZSE+BxXZbCS0+ANfogcHVW8ktPAIA1ej/uoMRrvmgwluyuIADAGv27NXqjz38eS25XECCkOi8r2V1BgDV6BMCfFYy6L9AVBCQwGltgVxEQPCEmuoqALNCVBMy6WSBLzBFQtAFFY46Aog0oGnMEFG1A0ZgjIC9FQqrFQqr3hFR9U9y/OC9bksjTAwaAh4Eb0jeEVOuAQ0Kq+1LlUkg1JKSqC6lOCKn2+fJoW2PRCBBS3eTTm326TEi12OcvsEZ/A9xujf448Uw49BTe8hakxG4H7gG2AB/QOIoXDdEIsEZ/77PhfMBO4Csh1V5gWEi1GvhaSLUeQEj1JlATUh0E7p1C7PXAUWv0Omv0I+HsQcwzCNE9ALjKp+PAChwRG3HfEgMcE1LdCDwGfAdsoBH5TTdsM3Ch7wJDQqpNXtcXseyOOQY85NPnE7IPWKPXWKO/TOgaBZTPv2CN/pBGsLPpFLk1+hngWtxHFJcDj/tbUU6IBSNj4SOfht2c+bivwNIIhyShcfBxSbqSkGqpkGonbtx4zhq9gkY0OFpUOOb5gPC11+s+HaM5hBX+3Xm4bgHwoh8Iwz7g/JPC3Fej1wBvC6luwX1Oe6u/HTxhxvgfG21RKy6PdHAAAAAASUVORK5CYII=" alt="TapGrid Logo" />
+        <img src="./tapgrid-logo-white.png" alt="TapGrid Logo" />
       </div>
+      <!-- Initials fallback for individual profiles without a photo -->
       <div id="avatar-initials" class="avatar-initials"></div>
     </div>
 
@@ -357,9 +353,9 @@
       </div>
     </div>
 
-    <!-- Self-contained embedded TapGrid icon so it NEVER breaks -->
+    <!-- Bottom Footer: Always Powered by TapGrid with Official Icon -->
     <div class="footer">
-      <img class="footer-logo-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE6ElEQVR4nO2b24tcNRzHPzPbtdZatVrR2mjUTXfF4gURFNEXW7WIuKJ/gEVo0RZEwXp7UhAU8cEWVLAVpS9i8f60sBYEfbCggq21VCI1GDq29qJbi+hexocknTNnZ7sz3ZzLdPcLh2Rycn6/X77zy+X8klNZdkVfnTj4GegH/gH+A84CJjqU0dOibBRYBBwAtgNPADuAladraBLVGEIyxBiu8TXgTmv0kwDW6FWxFMyLJSiBKu6frAKVDp9N1p8AzgV+AFZao4/EMa8ZWRDQKVqRNAYsBPYAd1ijjwupLgKeBhBS3R9LedEEVGjuhhP+Wgj8AtzlG98P/ERjjPgslgFZdYHQsFaDYD2VD78riXQCeNAaXRNSLQH2ZWAnkN0g2GnfB9foceBs4FFr9C5fvmvqR2aOIrpAcqqrJ9I6cA4wZI3eAiCk+gRYmqUxRU+DdZy31HHE/A2sBRBSrQEeyNqAoglI9vte4C1rtPVl7+ZhQNEEgOv3vcBR4CUAIdUbeSkvmoAKjRljmzV6REi1CFiflwFZDYLJhsHkqS9ZL8z97/iyVzKyqSWK8IBK4hoHFgC7rdE/+vt9wAngGDDirz+BP4CwHN4Ry5iiVoI9NHvC+yFjjV59qgeFVHVr9CohVZS32CxXgsnFUHphlF4hRvtHO0VeHpBe74PzgF7gkDX625zsmIQixoBqSu+eAmw4iSxngXbv1TKyoS3EJKDfpz20Dm1NpfvwqSoJqQaBK329X33ZGREPCJ7w1zT1Pk3kjU9LGQ8IQdEaLpDZS2OqS3tEePW9hM66wKUztHESohFgjR7wc/Rl7T4jpDrfGj2dB2wDBoDfcF3gKSJGhQsNibXReIC9wL+ABXb7ss2cCQS0iZcT+bCGiDYGFP02WDi6wQNeBZYD+3GzwCZgkEheUIm1NWaNrvhB8HQCom0j6Ij1MjTru8CsJ6B0Y4CQahi4DbeYCguoEDyp+jqxdrTLRwBuRRlt93c6lLELPJunstIRYI0+DmzNS1/pCACwRq/NS1cpCfDIhYTSEmCN3goMZ62ntAQAWKPvxu0HZIZSE+BxXZbCS0+ANfogcHVW8ktPAIA1ej/uoMRrvmgwluyuIADAGv27NXqjz38eS25XECCkOi8r2V1BgDV6BMCfFYy6L9AVBCQwGltgVxEQPCEmuoqALNCVBMy6WSBLzBFQtAFFY46Aog0oGnMEFG1A0ZgjIC9FQqrFQqr3hFR9U9y/OC9bksjTAwaAh4Eb0jeEVOuAQ0Kq+1LlUkg1JKSqC6lOCKn2+fJoW2PRCBBS3eTTm326TEi12OcvsEZ/A9xujf448Uw49BTe8hakxG4H7gG2AB/QOIoXDdEIsEZ/77PhfMBO4Csh1V5gWEi1GvhaSLUeQEj1JlATUh0E7p1C7PXAUWv0Omv0I+HsQcwzCNE9ALjKp+PAChwRG3HfEgMcE1LdCDwGfAdsoBH5TTdsM3Ch7wJDQqpNXtcXseyOOQY85NPnE7IPWKPXWKO/TOgaBZTPv2CN/pBGsLPpFLk1+hngWtxHFJcDj/tbUU6IBSNj4SOfht2c+bivwNIIhyShcfBxSbqSkGqpkGonbtx4zhq9gkY0OFpUOOb5gPC11+s+HaM5hBX+3Xm4bgHwoh8Iwz7g/JPC3Fej1wBvC6luwX1Oe6u/HTxhxvgfG21RKy6PdHAAAAAASUVORK5CYII=" alt="TapGrid" />
+      <img class="footer-logo-img" src="./tapgrid-logo-dark.png" alt="TapGrid" />
       <div class="footer-text">POWERED BY <strong>TapGrid</strong></div>
     </div>
   </div>
@@ -368,7 +364,7 @@
     let cardData = {
       type: "company",
       brand: "TapGrid",
-      logo: "",
+      logo: "./tapgrid-logo-white.png",
       photo: "",
       name: "TapGrid Smart Solutions",
       profession: "NFC Review Stands • Digital Cards • Smart Tags",
@@ -407,7 +403,7 @@
         document.getElementById("company-sub").style.display = "none";
       }
 
-      // 1. Header Background Logo
+      // 1. Header Background Logo (Client / Company Logo)
       const bgLogo = document.getElementById("header-bg-logo");
       const logoSrc = cardData.logo || (cardData.type === "company" ? cardData.photo : "");
       if (logoSrc) {
@@ -418,17 +414,11 @@
         bgLogo.style.display = "none";
       }
 
-      // 2. Circular Avatar
+      // 2. Circular Avatar (Client Photo for profile, or Company Logo for company)
       const img = document.getElementById("avatar-img");
       const logoBox = document.getElementById("avatar-logo-box");
       const initialsBox = document.getElementById("avatar-initials");
       const circleSrc = cardData.photo || (cardData.type === "company" ? cardData.logo : "");
-
-      if (cardData.type === "company") {
-        img.classList.add("company-logo-fit");
-      } else {
-        img.classList.remove("company-logo-fit");
-      }
 
       if (circleSrc) {
         img.src = circleSrc;
