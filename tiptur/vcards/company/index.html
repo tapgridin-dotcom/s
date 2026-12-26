@@ -10,21 +10,22 @@
 body{font-family:system-ui,sans-serif;background:#e5e7eb;color:#111827;padding:20px 14px}
 main{max-width:400px;margin:auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.08)}
 #card{background:#fff;text-align:center}
-.cover{height:110px;background:#1c1e22}
-#logo{display:block;width:112px;height:112px;margin:-56px auto 12px;border-radius:50%;border:4px solid #fff;background:#fff;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.15)}
-#logo.hidden+div{padding-top:20px}
+.cover{height:150px;background:#fff;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center;padding:16px 24px 48px}
+.cover img{max-width:100%;max-height:100%;object-fit:contain}
+#photo{position:relative;display:block;width:112px;height:112px;margin:-56px auto 12px;border-radius:50%;border:4px solid #fff;background:#fff;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+#photo.hidden+div{padding-top:20px}
 h1{font-size:22px;padding:0 18px}
 #tagline{display:inline-block;font-size:13px;font-weight:600;color:#075985;background:#e0f2fe;border-radius:20px;padding:6px 14px;margin:10px 16px 0}
 .info{margin:16px 20px;padding:6px 16px;border:1px solid #eef0f3;border-radius:16px;text-align:left}
-.info div{display:flex;gap:12px;padding:9px 0;font-size:14px;overflow-wrap:anywhere}
+.info div{font-weight:700;display:flex;gap:12px;padding:9px 0;font-size:14px;overflow-wrap:anywhere}
 .info i{width:18px;margin-top:2px;color:#2563eb}
 .info .fa-envelope{color:#ea4335}.info .fa-location-dot{color:#10b981}
 .links{display:flex;flex-direction:column;gap:10px;padding:0 20px}
 .links a{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px;border-radius:30px;border:1px solid #eef0f3;box-shadow:0 4px 12px rgba(0,0,0,.06);color:#111827;text-decoration:none;font-weight:600}
 .links i{font-size:20px}
-.fa-phone{color:#2563eb}.fa-whatsapp{color:#25d366}.fa-envelope{color:#ea4335}.fa-instagram{color:#e4405f}.fa-facebook{color:#1877f2}.fa-linkedin{color:#0a66c2}.fa-x-twitter,.fa-threads{color:#000}.fa-globe{color:#0f766e}
-footer{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:#6b7280;padding:20px}
-footer img{width:30px;height:30px}
+.fa-phone{color:#2563eb}.fa-whatsapp{color:#25d366}.fa-envelope{color:#ea4335}.fa-instagram{color:#e4405f}.fa-facebook{color:#1877f2}.fa-linkedin{color:#0a66c2}.fa-x-twitter,.fa-threads{color:#000}.fa-globe{color:#0f766e}.links .fa-location-dot{color:#ea4335}
+footer{display:flex;justify-content:center;align-items:baseline;gap:6px;font-size:14px;line-height:20px;color:#6b7280;padding:18px;border-top:1px solid #eef0f3;background:#f9fafb}
+footer img{height:18px;width:auto}
 footer b{color:#111827}
 #actions{padding:0 20px 24px}
 button{width:100%;border-radius:30px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;background:#fff;border:1px solid #d1d5db;color:#374151}
@@ -37,17 +38,17 @@ button{width:100%;border-radius:30px;padding:14px;font-size:15px;font-weight:600
 <body>
 <main>
   <div id="card">
-    <div class="cover"></div>
-    <img id="logo" class="hidden" alt="">
+    <div class="cover"><img id="logo" class="hidden" alt=""></div>
+    <img id="photo" class="hidden" alt="">
     <div><h1 id="name">Loading...</h1><p id="tagline"></p></div>
     <div class="info" id="info"></div>
     <nav class="links" id="tiles"></nav>
-    <footer>Powered by <img src="logos/tapgrid-icon.png" alt=""> <b>TapGrid</b></footer>
   </div>
   <div id="actions" class="hidden">
     <button id="vcf"><i class="fa-solid fa-user-plus"></i> Save Contact</button>
     <div class="row"><button id="png">Save as Image</button><button id="pdf">Save as PDF</button></div>
   </div>
+    <footer>Powered by <img src="logos/tapgrid-icon.png" alt=""> <b>TapGrid</b></footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
@@ -72,6 +73,12 @@ async function load() {
     document.title = c.name;
     $("name").textContent = c.name;
     $("tagline").textContent = c.tagline || "";
+    const face = c.photo || c.logo;
+    if (face) {
+      $("photo").onload = () => $("photo").classList.remove("hidden");
+      $("photo").onerror = () => { $("photo").onerror = null; if (c.logo) $("photo").src = c.logo; };
+      $("photo").src = face;
+    }
     if (c.logo) {
       $("logo").onload = () => $("logo").classList.remove("hidden");
       $("logo").src = c.logo;
@@ -81,6 +88,7 @@ async function load() {
       [c.phone2 && "tel:" + c.phone2, "fa-solid fa-phone", c.phone2Label || "Call Alternate Number"],
       [c.whatsapp, "fa-brands fa-whatsapp", "WhatsApp"],
       [c.email && "mailto:" + c.email, "fa-solid fa-envelope", "Send Email"],
+      [c.map, "fa-solid fa-location-dot", "Get Directions"],
       [c.instagram, "fa-brands fa-instagram", "Follow on Instagram"],
       [c.facebook, "fa-brands fa-facebook", "Follow on Facebook"],
       [c.linkedin, "fa-brands fa-linkedin", "Connect on LinkedIn"],
@@ -109,7 +117,7 @@ async function load() {
       save(URL.createObjectURL(new Blob([lines.join("\r\n")], {type: "text/vcard"})), file + ".vcf");
     };
     $("png").onclick = async () => {
-      const canvas = await html2canvas($("card"), {scale: 2, backgroundColor: "#ffffff"});
+      const canvas = await html2canvas(document.querySelector("main"), {ignoreElements: e => e.id === "actions", scale: 2, backgroundColor: "#ffffff"});
       save(canvas.toDataURL("image/png"), file + ".png");
     };
     $("pdf").onclick = () => window.print();
