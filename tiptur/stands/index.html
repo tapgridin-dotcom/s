@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Connect With Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -60,8 +61,9 @@
     .btn-google { background: #2563eb; }
     .btn-insta { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
     .btn-wa { background: #16a34a; }
-    .btn-upi { background: #111827; }
-    .upi-id { font-size: 13px; color: #6b7280; background: none; border: 0; cursor: pointer; }
+    .photo { width: 100%; border-radius: 16px; margin-bottom: 16px; }
+    .btn i.fa-brands { font-family: "Font Awesome 6 Brands"; font-size: 22px; }
+    .icon-gmail { width: 22px; height: 22px; background: currentColor; -webkit-mask: url("https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gmail.svg") center / contain no-repeat; mask: url("https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/gmail.svg") center / contain no-repeat; }
     .hidden { display: none !important; }
     .footer { margin-top: 28px; font-size: 12px; color: #9ca3af; }
   </style>
@@ -88,78 +90,88 @@
         <span>WhatsApp Catalog / Chat</span>
       </a>
 
-      <a id="btn-upi" class="btn btn-upi hidden" href="#">
-        <span>&#8377; Pay with UPI</span>
+      <a id="btn-facebook" class="btn hidden" style="background:#1877f2" href="#" target="_blank" rel="noopener">
+        <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+        <span>Follow on Facebook</span>
       </a>
-      <button id="btn-copy" class="upi-id hidden" type="button"></button>
+
+      <a id="btn-x" class="btn hidden" style="background:#000000" href="#" target="_blank" rel="noopener">
+        <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+        <span>Follow on X</span>
+      </a>
+
+      <a id="btn-gmail" class="btn hidden" style="background:#c5221f" href="#" target="_blank" rel="noopener">
+        <i class="icon-gmail" aria-hidden="true"></i>
+        <span>Email Us</span>
+      </a>
+
+      <a id="btn-threads" class="btn hidden" style="background:#222222" href="#" target="_blank" rel="noopener">
+        <i class="fa-brands fa-threads" aria-hidden="true"></i>
+        <span>Follow on Threads</span>
+      </a>
+
+      <a id="btn-linkedin" class="btn hidden" style="background:#0a66c2" href="#" target="_blank" rel="noopener">
+        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+        <span>Connect on LinkedIn</span>
+      </a>
     </div>
 
     <div class="footer">Powered by TapGrid</div>
   </div>
 
   <script>
+    const buttons = {
+      review: "btn-review", instagram: "btn-insta", whatsapp: "btn-wa",
+      facebook: "btn-facebook", x: "btn-x", gmail: "btn-gmail",
+      threads: "btn-threads", linkedin: "btn-linkedin"
+    };
+
     async function loadShop() {
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get("id") || "01";
+      const raw = new URLSearchParams(window.location.search).get("id") || "01";
+      const id = /^\d+$/.test(raw) ? raw.padStart(2, "0") : "";
+      const nameEl = document.getElementById("shop-name");
+      const tagEl = document.getElementById("shop-tagline");
 
       try {
-        const res = await fetch("clients.json?v=" + Date.now());
-        const data = await res.json();
-        const shop = data[id];
-
-        if (!shop) {
-          document.getElementById("shop-name").textContent = "TapGrid Stand #" + id;
-          document.getElementById("shop-tagline").textContent = "This QR stand is ready to be linked to your store.";
+        const res = id && await fetch("data/" + id + ".json?v=" + Date.now());
+        if (!res || !res.ok) {
+          nameEl.textContent = "TapGrid Stand";
+          tagEl.textContent = "This QR stand is ready to be linked to your store.";
           return;
         }
+        const shop = await res.json();
 
         document.title = shop.name;
-        document.getElementById("shop-name").textContent = shop.name;
-        document.getElementById("shop-tagline").textContent = shop.tagline || "";
+        nameEl.textContent = shop.name;
+        tagEl.textContent = shop.tagline || "";
 
-        const avatarBox = document.getElementById("avatar-box");
+        const avatar = document.getElementById("avatar-box");
+        avatar.textContent = shop.name.charAt(0).toUpperCase();
         if (shop.logo) {
-          avatarBox.outerHTML = `<img class="avatar" src="${shop.logo}" alt="${shop.name}" />`;
-        } else {
-          avatarBox.textContent = shop.name.charAt(0).toUpperCase();
+          const img = new Image();
+          img.className = "avatar";
+          img.alt = shop.name;
+          img.onload = () => avatar.replaceWith(img);
+          img.src = shop.logo;
+        }
+        if (shop.photo) {
+          const img = new Image();
+          img.className = "photo";
+          img.alt = shop.name;
+          img.onload = () => document.querySelector(".card").prepend(img);
+          img.src = shop.photo;
         }
 
-        if (shop.review) {
-          const btn = document.getElementById("btn-review");
-          btn.href = shop.review;
+        for (const [key, elId] of Object.entries(buttons)) {
+          let url = (shop[key] || "").trim();
+          if (key === "gmail" && url && !url.startsWith("mailto:")) url = "mailto:" + url;
+          if (!/^(https?:|mailto:)/i.test(url)) continue;
+          const btn = document.getElementById(elId);
+          btn.href = url;
           btn.classList.remove("hidden");
-        }
-        if (shop.instagram) {
-          const btn = document.getElementById("btn-insta");
-          btn.href = shop.instagram;
-          btn.classList.remove("hidden");
-        }
-        if (shop.whatsapp) {
-          const btn = document.getElementById("btn-wa");
-          btn.href = shop.whatsapp;
-          btn.classList.remove("hidden");
-        }
-
-        if (shop.upi) {
-          const btn = document.getElementById("btn-upi");
-          btn.href = "upi://pay?pa=" + encodeURIComponent(shop.upi).replace("%40", "@") +
-            "&pn=" + encodeURIComponent(shop.upiName || shop.name) + "&cu=INR";
-          btn.classList.remove("hidden");
-
-          const copy = document.getElementById("btn-copy");
-          copy.textContent = "UPI ID: " + shop.upi + " (tap to copy)";
-          copy.onclick = async () => {
-            try {
-              await navigator.clipboard.writeText(shop.upi);
-              copy.textContent = "Copied: " + shop.upi;
-            } catch (e) {
-              copy.textContent = "UPI ID: " + shop.upi;
-            }
-          };
-          copy.classList.remove("hidden");
         }
       } catch (err) {
-        document.getElementById("shop-name").textContent = "Unable to load page";
+        nameEl.textContent = "Unable to load page";
       }
     }
     loadShop();
