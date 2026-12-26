@@ -1,11 +1,14 @@
 {
-  "01": {
-    "name": "TapGrid Stand #01",
-    "tagline": "Ready to activate • Rate, Follow & Message Us",
-    "logo": "",
-    "review": "https://google.com",
-    "instagram": "https://instagram.com",
-    "whatsapp": "https://wa.me",
-    "upi": "Q252052515@ybl"
-  }
+  "name": "TapGrid Stand #01",
+  "tagline": "Ready to activate • Rate, Follow & Message Us",
+  "logo": "",
+  "review": "https://google.com",
+  "instagram": "https://instagram.com",
+  "whatsapp": "https://wa.me",
+  "photo": "",
+  "facebook": "",
+  "x": "",
+  "gmail": "",
+  "threads": "",
+  "linkedin": ""
 }
