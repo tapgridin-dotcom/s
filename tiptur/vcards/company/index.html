@@ -33,6 +33,25 @@ button{width:100%;border-radius:30px;padding:14px;font-size:15px;font-weight:600
 .row{display:flex;gap:10px;margin-top:10px}
 .hidden{display:none!important}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#actions{display:none}body{background:#fff}main{box-shadow:none}}
+
+.links{gap:14px;margin-top:4px}
+.links a,#actions button{min-height:56px;border:0;border-radius:16px;font-size:17px;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.links a{display:grid;grid-template-columns:28px 1fr 28px;gap:8px;padding:12px 18px;text-align:center;color:#fff;background:#374151}
+.links a i{color:#fff;font-size:23px;justify-self:center}
+.links a.b-phone{background:#1d4ed8}
+.links a.b-whatsapp{background:#11803f}
+.links a.b-envelope{background:#d93025}
+.links a.b-location-dot{background:#0f766e}
+.links a.b-instagram{background:linear-gradient(45deg,#d9641e,#d62976,#962fbf)}
+.links a.b-facebook{background:#1666d9}
+.links a.b-linkedin{background:#0a66c2}
+.links a.b-x-twitter,.links a.b-threads{background:#111}
+#actions{padding:18px 20px 24px}
+#vcf{background:#1c1e22;color:#fff}
+.row{gap:14px;margin-top:14px}
+#png{background:#e0e7ff;color:#3730a3}
+#pdf{background:#fee2e2;color:#991b1b}
+.info div{font-size:16px}
 </style>
 </head>
 <body>
@@ -100,6 +119,7 @@ async function load() {
       if (!url || !/^(https?:|mailto:|tel:)/i.test(url)) continue;
       const a = el("a", icon, label);
       a.href = url;
+      a.className = "b-" + icon.split(" fa-").pop();
       if (url.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
       $("tiles").append(a);
     }
