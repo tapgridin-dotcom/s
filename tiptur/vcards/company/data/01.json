@@ -1,16 +1,16 @@
 {
-  "id": "01",
-  "type": "company",
-  "brand": "TapGrid",
-  "logo": "./logos/01.png",
-  "photo": "./photos/01.jpg",
   "name": "TapGrid Smart Solutions",
-  "profession": "NFC Review Stands • Digital Cards • Smart Tags",
-  "company": "TapGrid Smart Solutions",
-  "phone": "+91 96209 00425",
+  "tagline": "NFC Review Stands • Digital Cards • Smart Tags",
+  "logo": "logos/01-logo.png",
+  "phone": "+919620900425",
+  "phone2": "",
   "email": "tapgrid.in@gmail.com",
   "location": "Karnataka, India",
-  "whatsapp": "919620900425",
-  "instagram": "https://www.instagram.com/",
-  "googleReview": ""
+  "whatsapp": "https://wa.me/919620900425",
+  "instagram": "",
+  "facebook": "",
+  "linkedin": "",
+  "x": "",
+  "threads": "",
+  "website": ""
 }
