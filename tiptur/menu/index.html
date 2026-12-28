@@ -63,7 +63,7 @@
 
     /* Menu Sections & Items */
     .menu-body { padding: 10px 14px 24px; }
-    .cat-section { margin-bottom: 22px; scroll-margin-top: 108px; }
+    .cat-section { margin-bottom: 22px; }
     .cat-heading {
       font-size: 16px; font-weight: 800; color: var(--text);
       padding-bottom: 6px; margin-bottom: 8px; border-bottom: 2px solid #f1f5f9;
@@ -97,7 +97,7 @@
     .sold-tag { display: inline-block; font-size: 10px; font-weight: 700; color: #b91c1c; background: #fef2f2; padding: 1px 6px; border-radius: 4px; margin-top: 4px; }
     .dish-price { font-size: 15px; font-weight: 800; color: var(--text); white-space: nowrap; }
 
-    .empty-state { text-align: center; padding: 48px 16px; color: var(--muted); font-size: 14px; }
+    .empty-state { text-align: center; padding: 48px 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
     /* Static Footer for All Restaurants & Cafes */
     .tapgrid-footer {
@@ -133,6 +133,11 @@
   </footer>
 
   <script>
+    window.onerror = function (msg, url, line) {
+      document.getElementById("app").innerHTML =
+        `<div class="empty-state" style="color:#b91c1c;"><strong>Script Error:</strong> ${msg} (Line ${line})</div>`;
+    };
+
     const params = new URLSearchParams(window.location.search);
     const menuId = params.get("id") || "01";
     const isEditMode = params.get("edit") === "1";
@@ -143,17 +148,23 @@
     let vegOnly = false;
 
     async function loadMenu() {
+      const jsonUrl = `./data/${encodeURIComponent(menuId)}.json?t=${Date.now()}`;
       try {
-        const res = await fetch(`./data/${encodeURIComponent(menuId)}.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("Menu not found");
-        menuData = await res.json();
+        const res = await fetch(jsonUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status} — Could not find ${jsonUrl}`);
+        const rawText = await res.text();
+        try {
+          menuData = JSON.parse(rawText);
+        } catch (jsonErr) {
+          throw new Error(`Invalid JSON syntax in data/${menuId}.json: ${jsonErr.message}`);
+        }
         document.title = `${menuData.shopName} — Digital Menu`;
         isEditMode ? renderEditor() : renderMenu();
       } catch (err) {
         document.getElementById("app").innerHTML = `
-          <div class="empty-state">
-            <strong>Menu not found (${menuId})</strong><br><br>
-            Check that <code>data/${menuId}.json</code> exists in your repository.
+          <div class="empty-state" style="color:#b91c1c;">
+            <strong>Failed to load menu</strong><br><br>
+            ${err.message}
           </div>`;
       }
     }
@@ -189,14 +200,3 @@
 
         const filteredItems = (cat.items || []).filter(item => {
           const matchesSearch = !searchQuery ||
-            item.name.toLowerCase().includes(searchQuery) ||
-            (item.desc && item.desc.toLowerCase().includes(searchQuery));
-          const matchesVeg = !vegOnly || item.veg === true;
-          return matchesSearch && matchesVeg;
-        });
-
-        if (filteredItems.length === 0) return;
-
-        const itemsHtml = filteredItems.map(item => `
-          <div class="dish-card ${item.available === false ? "sold-out" : ""}">
-            <div class="dish-left">
