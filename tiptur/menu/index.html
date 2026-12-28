@@ -63,7 +63,7 @@ textarea{width:100%;height:60vh;font:12px monospace;padding:10px;border:1px soli
 <button id="cartbar" hidden></button>
 <div id="sheet" hidden><div class="panel">
 <h3>Your order</h3><div id="lines"></div>
-<select id="table" class="veg-toggle" style="width:100%;margin-top:12px;font-size:16px" aria-label="Table"></select>
+<div class="line"><span>Your table</span><b id="table"></b></div>
 <input id="note" placeholder="Note (optional), e.g. less sugar">
 <button class="send" id="send">Send order on WhatsApp</button>
 <button class="close" id="close">Add more items</button>
@@ -102,14 +102,8 @@ async function loadMenu() {
   }
 }
 
-function fillTables() {
-  const list = Array.isArray(menu.tables) ? menu.tables.map(String) : Array.from({ length: Number(menu.tables) || 20 }, (_, i) => String(i + 1));
-  $("table").innerHTML = '<option value="">Select your table</option>' + list.map(t => '<option value="' + esc(t) + '">Table ' + esc(t) + '</option>').join("");
-  if (list.includes(tableNo)) $("table").value = tableNo;
-}
-
 function renderPage() {
-  fillTables();
+  $("table").textContent = "Table " + tableNo;
   const title = '<div class="banner-fallback"><div class="shop-name">' + esc(menu.shopName) + '</div><div>' + esc(menu.tagline) + '</div></div>';
   const header = menu.bannerUrl
     ? '<img class="banner-img" id="banner" alt=""><div class="shop-bar"><div class="shop-name">' + esc(menu.shopName) + '</div><div class="shop-tagline">' + esc(menu.tagline) + '</div></div>'
@@ -157,7 +151,7 @@ function renderList() {
         const soldOut = item.available === false;
         const key = i + "-" + cat.items.indexOf(item);
         const btn = (step, label, cls) => '<button ' + (cls ? 'class="' + cls + '" ' : '') + 'data-key="' + key + '" data-step="' + step + '">' + label + '</button>';
-        const control = soldOut || !phone() ? "" : '<div class="qty">' + (cart[key] ? btn(-1, "−") + '<b>' + cart[key] + '</b>' + btn(1, "+") : btn(1, "ADD", "add")) + '</div>';
+        const control = soldOut || !phone() || !tableNo ? "" : '<div class="qty">' + (cart[key] ? btn(-1, "−") + '<b>' + cart[key] + '</b>' + btn(1, "+") : btn(1, "ADD", "add")) + '</div>';
         return '<div class="dish-card' + (soldOut ? " sold-out" : "") + '"><div class="dish-left">' +
           '<span class="diet-badge' + (item.veg ? "" : " nonveg") + '" title="' + (item.veg ? "Veg" : "Non-veg") + '"><span class="dot"></span></span>' +
           '<div><div class="dish-name">' + esc(item.name) + '</div>' +
@@ -192,11 +186,10 @@ function renderCart() {
 $("cartbar").onclick = () => { $("sheet").hidden = false; };
 $("close").onclick = () => { $("sheet").hidden = true; };
 $("send").onclick = () => {
-  const table = $("table").value.trim();
-  if (!table) { alert("Please select your table"); return; }
+  if (!tableNo) return;
   const lines = orderLines();
   const note = $("note").value.trim();
-  const text = "*NEW ORDER - TABLE " + table + "*\n" + menu.shopName + "\n\n" +
+  const text = "*NEW ORDER - TABLE " + tableNo + "*\n" + menu.shopName + "\n\n" +
     lines.map(l => l.qty + " x " + l.name + " = ₹" + l.amount).join("\n") +
     "\n\n*Total: ₹" + lines.reduce((s, l) => s + l.amount, 0) + "*" + (note ? "\nNote: " + note : "");
   window.location.href = "https://wa.me/" + phone() + "?text=" + encodeURIComponent(text);
