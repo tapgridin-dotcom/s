@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#0f172a;--accent:#0ea5e9;--veg:#15803d;--nonveg:#b91c1c}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--text);padding-bottom:64px}
+body{background:var(--bg);color:var(--text);padding-bottom:130px}
 .container{max-width:600px;margin:0 auto;background:var(--card);min-height:100vh;box-shadow:0 0 20px rgba(0,0,0,.04)}
 .banner-img{width:100%;height:145px;object-fit:cover;display:block}
 .banner-fallback{min-height:120px;padding:22px 16px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;display:flex;flex-direction:column;justify-content:center}
@@ -44,16 +44,40 @@ body{background:var(--bg);color:var(--text);padding-bottom:64px}
 .editor{padding:16px}
 .editor label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
 textarea{width:100%;height:60vh;font:12px monospace;padding:10px;border:1px solid var(--border);border-radius:8px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px;justify-content:flex-end}
+.qty button,.add{min-width:36px;height:34px;border-radius:8px;border:1px solid var(--veg);background:#f0fdf4;color:var(--veg);font-weight:800;font-size:16px}
+.add{padding:0 16px;font-size:13px}
+.right{text-align:right}
+#cartbar{position:fixed;left:12px;right:12px;bottom:46px;max-width:576px;margin:auto;z-index:41;border:0;border-radius:14px;padding:15px;background:#15803d;color:#fff;font-size:16px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}
+.panel{width:100%;max-width:600px;margin:auto auto 0;background:#fff;border-radius:18px 18px 0 0;padding:18px;max-height:85vh;overflow:auto}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.panel input,.panel textarea{width:100%;height:auto;margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px}
+.send,.close{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:0;font-size:16px;font-weight:800}
+.send{background:#11803f;color:#fff}.close{background:#f1f5f9}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="container" id="app"><div class="empty-state">Loading menu...</div></div>
+<button id="cartbar" hidden></button>
+<div id="sheet" hidden><div class="panel">
+<h3>Your order</h3><div id="lines"></div>
+<select id="table" class="veg-toggle" style="width:100%;margin-top:12px;font-size:16px" aria-label="Table"></select>
+<input id="note" placeholder="Note (optional), e.g. less sugar">
+<button class="send" id="send">Send order on WhatsApp</button>
+<button class="close" id="close">Add more items</button>
+</div></div>
 <footer class="tapgrid-footer">Powered by <strong>Tapgrid</strong></footer>
 <script>
 const app = document.getElementById("app");
 const params = new URLSearchParams(window.location.search);
 const menuId = params.get("id") || "01";
-let menu, activeCategory = "ALL", searchQuery = "", vegOnly = false;
+let menu, activeCategory = "ALL", searchQuery = "", diet = "all";
+const cart = {};
+const $ = id => document.getElementById(id);
+const tableNo = (params.get("table") || "").replace(/\D/g, "");
+const phone = () => String(menu.whatsapp || "").replace(/\D/g, "");
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -69,14 +93,21 @@ async function loadMenu() {
   }
 }
 
+function fillTables() {
+  const list = Array.isArray(menu.tables) ? menu.tables.map(String) : Array.from({ length: Number(menu.tables) || 20 }, (_, i) => String(i + 1));
+  $("table").innerHTML = '<option value="">Select your table</option>' + list.map(t => '<option value="' + esc(t) + '">Table ' + esc(t) + '</option>').join("");
+  if (list.includes(tableNo)) $("table").value = tableNo;
+}
+
 function renderPage() {
+  fillTables();
   const title = '<div class="banner-fallback"><div class="shop-name">' + esc(menu.shopName) + '</div><div>' + esc(menu.tagline) + '</div></div>';
   const header = menu.bannerUrl
     ? '<img class="banner-img" id="banner" alt=""><div class="shop-bar"><div class="shop-name">' + esc(menu.shopName) + '</div><div class="shop-tagline">' + esc(menu.tagline) + '</div></div>'
     : title;
   app.innerHTML = header +
     '<div class="sticky-controls"><div class="search-row"><div class="search-box"><input id="search" type="search" placeholder="Search dishes..."></div>' +
-    '<button class="veg-toggle" id="veg">Veg only</button></div><div class="cat-tabs" id="tabs"></div></div><div class="menu-body" id="body"></div>';
+    '<select class="veg-toggle" id="diet" aria-label="Food type"><option value="all">All food</option><option value="veg">Veg</option><option value="nonveg">Non-Veg</option></select></div><div class="cat-tabs" id="tabs"></div></div><div class="menu-body" id="body"></div>';
 
   const banner = document.getElementById("banner");
   if (banner) {
@@ -84,7 +115,14 @@ function renderPage() {
     banner.src = menu.bannerUrl;
   }
   document.getElementById("search").oninput = e => { searchQuery = e.target.value.trim().toLowerCase(); renderList(); };
-  document.getElementById("veg").onclick = e => { vegOnly = !vegOnly; e.target.classList.toggle("active", vegOnly); renderList(); };
+  $("diet").onchange = e => { diet = e.target.value; renderList(); };
+  $("body").onclick = e => {
+    const key = e.target.dataset.key;
+    if (!key) return;
+    cart[key] = Math.max(0, (cart[key] || 0) + Number(e.target.dataset.step));
+    if (!cart[key]) delete cart[key];
+    renderList();
+  };
   document.getElementById("tabs").onclick = e => {
     const id = e.target.dataset.cat;
     if (id === undefined) return;
@@ -102,23 +140,58 @@ function renderList() {
   const html = cats.map((cat, i) => {
     if (activeCategory !== "ALL" && activeCategory !== i) return "";
     const items = (cat.items || []).filter(item =>
-      (!vegOnly || item.veg) &&
+      (diet === "all" || (diet === "veg") === !!item.veg) &&
       (!searchQuery || (item.name + " " + (item.description || "")).toLowerCase().includes(searchQuery)));
     if (!items.length) return "";
     return '<section class="cat-section"><div class="cat-heading">' + esc(cat.name) + '<span class="cat-count">' + items.length + ' items</span></div>' +
       items.map(item => {
         const soldOut = item.available === false;
+        const key = i + "-" + cat.items.indexOf(item);
+        const btn = (step, label, cls) => '<button ' + (cls ? 'class="' + cls + '" ' : '') + 'data-key="' + key + '" data-step="' + step + '">' + label + '</button>';
+        const control = soldOut || !phone() ? "" : '<div class="qty">' + (cart[key] ? btn(-1, "−") + '<b>' + cart[key] + '</b>' + btn(1, "+") : btn(1, "ADD", "add")) + '</div>';
         return '<div class="dish-card' + (soldOut ? " sold-out" : "") + '"><div class="dish-left">' +
           '<span class="diet-badge' + (item.veg ? "" : " nonveg") + '" title="' + (item.veg ? "Veg" : "Non-veg") + '"><span class="dot"></span></span>' +
           '<div><div class="dish-name">' + esc(item.name) + '</div>' +
           (item.description ? '<div class="dish-desc">' + esc(item.description) + '</div>' : "") +
           (soldOut ? '<span class="sold-tag">SOLD OUT</span>' : "") +
-          '</div></div><div class="dish-price">₹' + esc(item.price) + '</div></div>';
+          '</div></div><div class="right"><div class="dish-price">₹' + esc(item.price) + '</div>' + control + '</div></div>';
       }).join("") + '</section>';
   }).join("");
 
   document.getElementById("body").innerHTML = html || '<div class="empty-state">No dishes found.</div>';
+  renderCart();
 }
+
+function orderLines() {
+  return Object.entries(cart).map(([key, qty]) => {
+    const [c, i] = key.split("-").map(Number);
+    const item = menu.categories[c].items[i];
+    return { name: item.name, qty, amount: qty * Number(item.price) };
+  });
+}
+
+function renderCart() {
+  const lines = orderLines();
+  const count = lines.reduce((s, l) => s + l.qty, 0);
+  const total = lines.reduce((s, l) => s + l.amount, 0);
+  $("cartbar").hidden = !count;
+  $("cartbar").textContent = "View order • " + count + " items • ₹" + total;
+  $("lines").innerHTML = lines.map(l => '<div class="line"><span>' + l.qty + ' × ' + esc(l.name) + '</span><b>₹' + l.amount + '</b></div>').join("") +
+    '<div class="line"><b>Total</b><b>₹' + total + '</b></div>';
+}
+
+$("cartbar").onclick = () => { $("sheet").hidden = false; };
+$("close").onclick = () => { $("sheet").hidden = true; };
+$("send").onclick = () => {
+  const table = $("table").value.trim();
+  if (!table) { alert("Please select your table"); return; }
+  const lines = orderLines();
+  const note = $("note").value.trim();
+  const text = "*NEW ORDER - TABLE " + table + "*\n" + menu.shopName + "\n\n" +
+    lines.map(l => l.qty + " x " + l.name + " = ₹" + l.amount).join("\n") +
+    "\n\n*Total: ₹" + lines.reduce((s, l) => s + l.amount, 0) + "*" + (note ? "\nNote: " + note : "");
+  window.location.href = "https://wa.me/" + phone() + "?text=" + encodeURIComponent(text);
+};
 
 // ?edit=1 : edit the JSON text, then copy it into the data file on GitHub
 function renderEditor() {
