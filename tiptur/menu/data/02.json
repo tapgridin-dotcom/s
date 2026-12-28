@@ -1,0 +1,26 @@
+{
+  "shopName": "Second Cafe Name",
+  "tagline": "Your tagline here",
+  "bannerUrl": "",
+  "whatsapp": "919535399735",
+  "tables": 5,
+  "categories": [
+    {
+      "name": "Beverages",
+      "items": [
+        {
+          "name": "Tea",
+          "price": 20,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Coffee",
+          "price": 30,
+          "veg": true,
+          "available": true
+        }
+      ]
+    }
+  ]
+}
