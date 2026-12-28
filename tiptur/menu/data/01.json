@@ -2,47 +2,134 @@
   "shopName": "Cosmic Cafe",
   "tagline": "Fresh Juices • Milkshakes • Ice Creams • Sandwiches • Pizzas",
   "bannerUrl": "./banners/01banner.png",
+  "whatsapp": "919535399735",
+  "tables": 15,
   "categories": [
     {
       "name": "Fresh Juices",
       "items": [
-        { "name": "Watermelon Juice", "price": 50, "veg": true, "available": true },
-        { "name": "Mosambi Juice", "price": 60, "veg": true, "available": true },
-        { "name": "Pineapple Mint Cooler", "price": 65, "veg": true, "available": true },
-        { "name": "Fresh Lime Soda", "price": 45, "veg": true, "available": true }
+        {
+          "name": "Watermelon Juice",
+          "price": 50,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Mosambi Juice",
+          "price": 60,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Pineapple Mint Cooler",
+          "price": 65,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Fresh Lime Soda",
+          "price": 45,
+          "veg": true,
+          "available": true
+        }
       ]
     },
     {
       "name": "Milkshakes",
       "items": [
-        { "name": "Oreo Crumble Shake", "price": 95, "veg": true, "available": true },
-        { "name": "Belgian Chocolate Shake", "price": 110, "veg": true, "available": true },
-        { "name": "Classic Cold Coffee", "price": 85, "veg": true, "available": true },
-        { "name": "Strawberry Thick Shake", "price": 95, "veg": true, "available": true }
+        {
+          "name": "Oreo Crumble Shake",
+          "price": 95,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Belgian Chocolate Shake",
+          "price": 110,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Classic Cold Coffee",
+          "price": 85,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Strawberry Thick Shake",
+          "price": 95,
+          "veg": true,
+          "available": true
+        }
       ]
     },
     {
       "name": "Ice Creams",
       "items": [
-        { "name": "Gudbud Special", "price": 120, "veg": true, "available": true },
-        { "name": "Death By Chocolate (DBC)", "price": 140, "veg": true, "available": true },
-        { "name": "Vanilla / Mango Scoop", "price": 60, "veg": true, "available": true }
+        {
+          "name": "Gudbud Special",
+          "price": 120,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Death By Chocolate (DBC)",
+          "price": 140,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Vanilla / Mango Scoop",
+          "price": 60,
+          "veg": true,
+          "available": true
+        }
       ]
     },
     {
       "name": "Sandwiches",
       "items": [
-        { "name": "Veg Cheese Grilled Sandwich", "price": 80, "veg": true, "available": true },
-        { "name": "Paneer Tikka Sandwich", "price": 100, "veg": true, "available": true },
-        { "name": "Chicken Club Sandwich", "price": 120, "veg": false, "available": true }
+        {
+          "name": "Veg Cheese Grilled Sandwich",
+          "price": 80,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Paneer Tikka Sandwich",
+          "price": 100,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Chicken Club Sandwich",
+          "price": 120,
+          "veg": false,
+          "available": true
+        }
       ]
     },
     {
       "name": "Pizzas",
       "items": [
-        { "name": "Margherita Cheese Pizza (8\")", "price": 150, "veg": true, "available": true },
-        { "name": "Farmhouse Veggie Pizza (8\")", "price": 190, "veg": true, "available": true },
-        { "name": "Peri-Peri Chicken Pizza (8\")", "price": 220, "veg": false, "available": true }
+        {
+          "name": "Margherita Cheese Pizza (8\")",
+          "price": 150,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Farmhouse Veggie Pizza (8\")",
+          "price": 190,
+          "veg": true,
+          "available": true
+        },
+        {
+          "name": "Peri-Peri Chicken Pizza (8\")",
+          "price": 220,
+          "veg": false,
+          "available": true
+        }
       ]
     }
   ]
