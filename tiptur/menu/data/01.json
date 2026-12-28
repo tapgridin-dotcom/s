@@ -3,7 +3,7 @@
   "tagline": "Fresh Juices • Milkshakes • Ice Creams • Sandwiches • Pizzas",
   "bannerUrl": "./banners/01banner.png",
   "whatsapp": "919535399735",
-  "tables": 15,
+  "tables": 10,
   "categories": [
     {
       "name": "Fresh Juices",
