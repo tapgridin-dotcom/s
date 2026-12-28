@@ -1,7 +1,7 @@
 {
-  "shopName": "Cool Spot Cafe & Bakers",
+  "shopName": "Cosmic Cafe",
   "tagline": "Fresh Juices • Milkshakes • Ice Creams • Sandwiches • Pizzas",
-  "bannerUrl": "./banners/01banner.png",
+  "bannerUrl": "./banners/01-banner.png",
   "categories": [
     {
       "name": "Fresh Juices",
@@ -46,3 +46,4 @@
       ]
     }
   ]
+}
